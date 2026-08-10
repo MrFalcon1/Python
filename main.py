@@ -304,3 +304,49 @@
 
 # for i in range(5):
 #     print(f"{i+1}. {names[i]}")
+                                        # HomeWork-6
+# parol = input("parolni kiriting: ")
+
+# if len(parol) <8:
+#     print("parol juda qisqa.")
+# else:
+#     print("parol qabul qilindi")
+                                        # HomeWork-7
+# son = int(input("Nechta mahsulot sotib olasiz? "))
+
+# products = []
+
+# for i in range(son):
+#     product = input(f"{i + 1}-mahsulot nomini kiriting: ")
+#     products.append(product)
+
+# print()
+# print("Siz sotib olgan mahsulotlar:")
+
+# for product in products:
+#     print(product)
+                                        #HomeWork-9
+# ismlar = []
+
+# for i in range(5):
+#     ism = input(f"{i + 1}-ismni kiriting: ")
+#     ismlar.append(ism)
+
+# qidiruv = input("ismni kiriting: ")
+
+# if qidiruv in ismlar:
+#     print("Topildi")
+# else:
+#     print("Topilmadi")
+#                                         #HomeWork-10
+n = int(input("Mehmonlar sonini kiriting: "))
+
+mehmonlar = []
+for i in range(n):
+    ism = input(f"{i+1}-mehmon ismini kiriting: ")
+    mehmonlar.append(ism)
+
+print(f"Jami mehmonlar soni: {len(mehmonlar)}")
+if mehmonlar:
+    print(f"Birinchi mehmon: {mehmonlar[0]}")
+    print(f"Oxirgi mehmon: {mehmonlar[-1]}")
