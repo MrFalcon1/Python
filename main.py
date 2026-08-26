@@ -339,14 +339,303 @@
 # else:
 #     print("Topilmadi")
 #                                         #HomeWork-10
-n = int(input("Mehmonlar sonini kiriting: "))
+# n = int(input("Mehmonlar sonini kiriting: "))
 
-mehmonlar = []
-for i in range(n):
-    ism = input(f"{i+1}-mehmon ismini kiriting: ")
-    mehmonlar.append(ism)
+# mehmonlar = []
+# for i in range(n):
+#     ism = input(f"{i+1}-mehmon ismini kiriting: ")
+#     mehmonlar.append(ism)
 
-print(f"Jami mehmonlar soni: {len(mehmonlar)}")
-if mehmonlar:
-    print(f"Birinchi mehmon: {mehmonlar[0]}")
-    print(f"Oxirgi mehmon: {mehmonlar[-1]}")
+# print(f"Jami mehmonlar soni: {len(mehmonlar)}")
+# if mehmonlar:
+#     print(f"Birinchi mehmon: {mehmonlar[0]}")
+#     print(f"Oxirgi mehmon: {mehmonlar[-1]}")
+######################################################################################################
+
+
+# kvadrat = lambda x: x ** 2
+
+# print(kvadrat(5))
+
+# ####
+
+# a = 15
+# b = 23
+
+# big = lambda a, b: max(a, b)
+
+# print(big(a, b))
+
+# ###
+
+# num = [2, 4, 6, 8, 10]
+
+# result = list(map(lambda x: x * 3, num))
+
+# print(result)
+
+# ###
+
+# names = ["ali", "vali", "sardor", "bobur"]
+
+# result = list(map(lambda x: x.upper(), names))
+
+# print(result)
+
+# ###
+
+# products = [
+#     ("Laptop", 800),
+#     ("Phone", 500),
+#     ("Mouse", 25),
+#     ("Keyboard", 70),
+#     ("Monitor", 300)
+# ]
+
+# osish = sorted(products, key=lambda x: x[1])
+
+# print(osish)
+
+################################################################################################3
+
+# import datetime
+
+# hozir = datetime.datetime.now()
+# print(hozir.now())
+# next = hozir + datetime.timedelta(days=30)
+
+# birthday = datetime.datetime(2011, 8, 25)
+# print(birthday.strftime("%d-%m-%Y"))
+
+# import math
+# print(math.sqrt(144))
+########################################################
+# import math
+
+# r = 8.9
+
+# S = math.pi * math.pow(r, 2)
+# print("Aylana yuzasi: ", {round(S, 2)})
+
+
+
+# import numpy as np
+
+# arr = np.array([1, 2, 3, 4, 5])
+
+# print(arr)
+
+# arr = [1,2,3,4,5,6,7,8,9]
+
+# print(arr[1:5])
+# print(arr[1:])
+# print(arr[:5])
+# print(arr[-1])
+# print(arr[+1])
+
+
+# arr2 = [
+#     [1,2,3],
+#     [4,5,6],
+#     [7,8,9]
+
+# ]
+
+# print(arr2[2][2])
+
+
+
+
+
+# fruits = ['banan', 'olma', 'nok']
+
+
+# index = 0
+
+# for fruit in fruits:
+#     print(index, fruit)
+#     index +=1
+
+
+# for index, fruit in enumerate(fruits):
+#     print(index, fruit)
+    
+# students = ["Ali", "Vali", "Sardor"]
+
+# for number, student in enumerate(students, start=1):
+#     print(f"{number}. {student}")
+    
+
+#################################################################################
+# from datetime import datetime
+
+
+# class ParkingLot:
+#     def __init__(self):
+#         self.cars = {}
+
+#     def park_car(self, plate_number):
+#         self.cars[plate_number] = datetime.now()
+#         print("Mashina parkovkaga kirdi!")
+
+#     def unpark_car(self, plate_number):
+#         if plate_number in self.cars:
+#             start_time = self.cars[plate_number]
+#             end_time = datetime.now()
+
+#             time_difference = end_time - start_time
+#             hours = time_difference.seconds / 3600
+
+#             payment = hours * 5000
+
+#             print("Mashina raqami:", plate_number)
+#             print("Turgan vaqti:", hours, "soat")
+#             print("Jami to'lov:", payment, "so'm")
+
+#             del self.cars[plate_number]
+#         else:
+#             print("Bunday mashina topilmadi!")
+
+
+# parking = ParkingLot()
+
+# while True:
+#     print("\n1 - Mashina kiritish")
+#     print("2 - Mashina chiqarish")
+#     print("3 - Chiqish")
+
+#     choice = input("Tanlang: ")
+
+#     if choice == "1":
+#         plate = input("Mashina raqamini kiriting: ")
+#         parking.park_car(plate)
+
+#     elif choice == "2":
+#         plate = input("Mashina raqamini kiriting: ")
+#         parking.unpark_car(plate)
+
+#     elif choice == "3":
+#         print("Dastur tugadi!")
+#         break
+
+#     else:
+#         print("Noto'g'ri tanlov!")
+###################################################################################
+class Book:
+    def __init__(self, name):
+        self.name = name
+        self.status = "Mavjud"
+
+
+class Library:
+    def __init__(self):
+        self.books = [
+            Book("Python"),
+            Book("JavaScript"),
+            Book("HTML"),
+            Book("CSS"),
+            Book("C++")
+        ]
+
+        self.student_books = []
+
+    def show_books(self):
+        print("\nMavjud kitoblar:")
+
+        for book in self.books:
+            if book.status == "Mavjud":
+                print("-", book.name)
+
+    def borrow_book(self, book_name):
+        if len(self.student_books) >= 3:
+            print("Siz 3 ta kitob olgansiz!")
+            return
+
+        for book in self.books:
+            if book.name == book_name:
+                if book.status == "Mavjud":
+                    book.status = "Olingan"
+                    self.student_books.append(book_name)
+                    print("Kitob olindi!")
+                else:
+                    print("Bu kitob allaqachon olingan!")
+                return
+
+        print("Bunday kitob yo'q!")
+
+    def return_book(self, book_name):
+        if book_name in self.student_books:
+            self.student_books.remove(book_name)
+
+            for book in self.books:
+                if book.name == book_name:
+                    book.status = "Mavjud"
+
+            print("Kitob qaytarildi!")
+        else:
+            print("Sizda bu kitob yo'q!")
+
+
+student = input("O'quvchi ismingizni kiriting: ")
+
+library = Library()
+
+while True:
+    print("\nSalom,", student)
+
+    library.show_books()
+
+    print("\n1 - Kitob olish")
+    print("2 - Kitob qaytarish")
+    print("3 - Chiqish")
+
+    choice = input("Tanlang: ")
+
+    if choice == "1":
+        book = input("Qaysi kitobni olasiz: ")
+        library.borrow_book(book)
+
+    elif choice == "2":
+        book = input("Qaysi kitobni qaytarasiz: ")
+        library.return_book(book)
+
+    elif choice == "3":
+        print("Xayr,", student)
+        break
+
+    else:
+        print("Noto'g'ri tanlov!")
+ 
+########################################################################################3
+# class Order:
+#     def __init__(self):
+#         self.foods = []
+#         self.total = 0
+
+#     def add_food(self, name, price):
+#         self.foods.append(name)
+#         self.total += price
+
+#     def show_total(self):
+#         if self.total > 100000:
+#             delivery = 0
+#         else:
+#             delivery = 15000
+
+#         print("Taomlar:", self.foods)
+#         print("Taomlar narxi:", self.total, "so'm")
+#         print("Yetkazib berish:", delivery, "so'm")
+#         print("Umumiy:", self.total + delivery, "so'm")
+
+
+# order = Order()
+
+# son = int(input("Nechta taom olasiz: "))
+
+# for i in range(son):
+#     name = input("Taom nomini kiriting: ")
+#     price = int(input("Taom narxini kiriting: "))
+
+#     order.add_food(name, price)
+
+# order.show_total()
